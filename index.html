@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Performance Analysis System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>📊 Student Performance Analysis System</h1>
+    <p>Add student marks and see results, grades and class statistics.</p>
+    <span id="status" class="status">Checking backend...</span>
+  </header>
+
+  <main>
+
+    <!-- Summary cards -->
+    <section class="cards">
+      <div class="card"><h3>Total Students</h3><p id="totalStudents">0</p></div>
+      <div class="card"><h3>Class Average</h3><p id="classAverage">0</p></div>
+      <div class="card"><h3>Topper</h3><p id="topper">-</p></div>
+      <div class="card"><h3>Pass %</h3><p id="passPercent">0%</p></div>
+    </section>
+
+    <!-- Add student form -->
+    <section class="box">
+      <h2>Add Student</h2>
+      <form id="studentForm">
+        <div class="row">
+          <input type="text" id="name" placeholder="Student name" required>
+          <input type="text" id="rollNo" placeholder="Roll number" required>
+        </div>
+        <div class="row">
+          <input type="number" id="m1" placeholder="Maths" min="0" max="100" required>
+          <input type="number" id="m2" placeholder="Science" min="0" max="100" required>
+          <input type="number" id="m3" placeholder="English" min="0" max="100" required>
+          <input type="number" id="m4" placeholder="Social" min="0" max="100" required>
+          <input type="number" id="m5" placeholder="Computer" min="0" max="100" required>
+        </div>
+        <button type="submit">Add Student</button>
+      </form>
+    </section>
+
+    <!-- Table -->
+    <section class="box">
+      <h2>Student Records</h2>
+      <input type="text" id="search" placeholder="🔍 Search by name or roll no...">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Roll No</th><th>Name</th><th>Maths</th><th>Science</th>
+              <th>English</th><th>Social</th><th>Computer</th>
+              <th>Total</th><th>Average</th><th>Grade</th><th>Result</th><th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+      <p id="emptyMsg" class="empty">No students added yet.</p>
+    </section>
+
+    <!-- Chart -->
+    <section class="box">
+      <h2>Average Marks Chart</h2>
+      <div id="chart" class="chart"></div>
+    </section>
+
+  </main>
+
+  <footer>Made as a college mini project</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
